@@ -1,0 +1,222 @@
+<!--
+Student Names: Kumisbek Zhannur, Tussip Adilya
+Student IDs: 240116047, 240116070
+Course: PED 379 — Web Programming
+Section: 04-P
+Assignment: Midterm 2 Project
+--> 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study or Die Unprepared (SDU)</title>
+  <link rel="icon" type="image/jpeg" href="image/logo.jpeg">
+  <link rel="apple-touch-icon" href="image/logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kode+Mono:wght@700&family=Libre+Caslon+Text:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#home">Study or Die Unprepared (SDU)</a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#home" data-route="home">Home</a>
+      <a href="#planner" data-route="planner">Planner</a>
+      <a href="#exams" data-route="exams">My Exams</a>
+      <a href="#practice" data-route="practice">Practice</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="view-home" class="view home" aria-labelledby="home-title">
+      <p class="mode-pill">Study mode: <span>ON</span></p>
+      <h1 id="home-title">Your exams, counted down.<br><span class="lime">Your skills, levelled up.</span></h1>
+      <div class="hero-actions">
+        <a class="btn btn-lime" href="#planner">Start planning</a>
+        <a class="btn btn-outline" href="#practice">Quick quiz</a>
+      </div>
+      <div class="stats">
+        <div class="card stat"><strong id="stat-count">0</strong><span>exams planned</span></div>
+        <div class="card stat"><strong id="stat-days" class="red">–</strong><span id="stat-days-label">to next exam</span></div>
+        <div class="card stat"><strong id="stat-best">–</strong><span>best quiz score</span></div>
+      </div>
+      <h2 class="center">How it works</h2>
+      <ol class="steps">
+        <li class="card step"><span class="step-num">1</span><div><h3>Add your exam</h3><p>Choose a subject, the exam date and your study hours per day.</p></div></li>
+        <li class="card step"><span class="step-num">2</span><div><h3>Watch the countdown</h3><p>Each exam gets a card with the days left and your progress.</p></div></li>
+        <li class="card step"><span class="step-num">3</span><div><h3>Practice daily</h3><p>Take a quick quiz on the subject and beat your best score.</p></div></li>
+      </ol>
+    </section>
+
+    <!-- PLANNER -->
+    <section id="view-planner" class="view planner" aria-labelledby="planner-title" hidden>
+      <h1 id="planner-title" class="plain-title">Planner</h1>
+      <h2 class="add-title">Add an <span class="lime">exam</span></h2>
+      <p class="sub">Fill in the form. We will count the days and prepare quizzes for this subject.</p>
+      <div class="planner-grid">
+        <form id="exam-form" class="card form-card" novalidate>
+          <label for="subject">Subject</label>
+          <select id="subject" name="subject">
+            <option value="">Select a subject</option>
+            <option selected>Web Programming</option>
+            <option>Computer Networks</option>
+            <option>Theory of Computation</option>
+            <option>Databases</option>
+            <option>Algorithms</option>
+          </select>
+          <p class="field-error" id="subject-error" role="alert"></p>
+
+          <label for="exam-date">Exam date</label>
+          <div class="date-wrap">
+            <input type="text" id="exam-date" name="date" placeholder="dd.mm.yyyy" inputmode="numeric" autocomplete="off">
+            <button type="button" id="date-btn" class="icon-btn" aria-label="Open calendar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+            </button>
+            <label for="date-picker" class="sr-only">Pick a date from the calendar</label>
+            <input type="date" id="date-picker" class="sr-only" tabindex="-1">
+          </div>
+          <p class="field-error" id="date-error" role="alert"></p>
+
+          <label for="hours">Hours per day (1–12)</label>
+          <input type="number" id="hours" name="hours" value="4" min="1" max="12">
+          <p class="field-error" id="hours-error" role="alert"></p>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-lime">Add exam</button>
+            <button type="button" id="clear-btn" class="btn btn-outline">Clear</button>
+          </div>
+          <p class="success-box" id="form-success" role="status" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#b9e529"/><path d="M7 12.5l3.3 3.3L17 9" stroke="#06101c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="form-success-text"></span>
+          </p>
+        </form>
+
+        <aside class="side-col">
+          <div class="card rules">
+            <h3>Form rules</h3>
+            <ul>
+              <li>Subject is required</li>
+              <li>Date must be today or later</li>
+              <li>Hours: a number from 1 to 12</li>
+            </ul>
+          </div>
+          <div class="card tip">
+            <svg viewBox="0 0 48 64" aria-hidden="true"><path d="M24 4a18 18 0 0 0-9 33.6V44h18v-6.4A18 18 0 0 0 24 4zM16 50h16M19 57h10M18 22l6 8 6-8M24 30v14"/></svg>
+            <p><span class="lime">Study tip</span> — Short daily practice works better than one long night before the exam.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- MY EXAMS -->
+    <section id="view-exams" class="view exams" aria-labelledby="exams-title" hidden>
+      <div class="exams-head">
+        <div>
+          <h1 id="exams-title" class="yellow">My exams</h1>
+          <p class="sub" id="exams-sub"></p>
+        </div>
+        <a class="btn btn-lime" href="#planner">+ Add exam</a>
+      </div>
+      <div id="exam-list" class="exam-list"></div>
+      <div id="exam-empty" class="empty-box" hidden>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="10" width="46" height="42" rx="6"/><path d="M18 6v10M40 6v10M6 24h46"/><circle cx="48" cy="48" r="11" fill="#050f1d"/><path d="M48 42v12M42 48h12"/></svg>
+        <div>
+          <p>No exams yet — Add your first exam<br>and we will start the countdown.</p>
+          <a class="btn btn-lime" href="#planner">Open the planner</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRACTICE -->
+    <section id="view-practice" class="view practice" aria-labelledby="practice-title" hidden>
+      <h1 id="practice-title" class="pixel-title">Practice <span class="lime">Quiz</span></h1>
+      <div class="practice-grid">
+        <div class="left-col">
+          <form id="quiz-form" class="card settings" novalidate>
+            <div><label for="quiz-subject">Subject:</label>
+              <select id="quiz-subject">
+                <option>Web Programming</option>
+                <option>Computer Networks</option>
+                <option>Theory of Computation</option>
+                <option>Databases</option>
+                <option>Algorithms</option>
+              </select></div>
+            <div><label for="quiz-difficulty">Difficulty:</label>
+              <select id="quiz-difficulty">
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+              </select></div>
+            <div><label for="quiz-count">Questions (1–20):</label>
+              <select id="quiz-count"></select></div>
+            <button type="submit" class="btn btn-lime">Start quiz</button>
+          </form>
+
+          <div class="card quiz-card" aria-live="polite">
+            <p id="quiz-status" class="quiz-status">Choose your settings and press Start quiz.</p>
+            <div id="quiz-active" hidden>
+              <div class="quiz-meta">
+                <svg class="monitor" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="4" width="26" height="18" rx="2"/><path d="M12 28h8M16 22v6"/></svg>
+                <span id="quiz-meta-text"></span>
+                <span class="timer"><svg viewBox="0 0 40 44" aria-hidden="true"><circle cx="20" cy="25" r="14"/><path d="M16 4h8M20 4v7M30 12l3-3M14 25l4 4 8-8"/></svg><b id="quiz-timer">00:00</b></span>
+              </div>
+              <div class="progress-row"><span id="quiz-percent">0%</span><div class="bar"><div id="quiz-bar" class="bar-fill"></div></div></div>
+              <h2 id="quiz-question" class="question"></h2>
+              <div id="quiz-options" class="options"></div>
+              <div class="quiz-foot">
+                <p class="score">Score: <span id="quiz-score">0</span></p>
+                <button type="button" id="next-btn" class="btn btn-lime" disabled>Next question</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="right-col">
+          <h2 class="ask-title">Ask AI about your mistakes</h2>
+          <div class="card ai-panel">
+            <p id="ai-empty" class="ai-empty">Wrong answers will appear here so you can ask Gemini about them.</p>
+            <div id="ai-content" hidden>
+              <div class="mistake">
+                <p id="mistake-q" class="mistake-q"></p>
+                <p class="mistake-a" id="mistake-a"></p>
+              </div>
+              <div class="ai-answer"><h3>Gemini</h3><p id="ai-text" role="status" aria-live="polite"></p></div>
+              <form id="ask-form" class="ask-form" novalidate>
+                <label for="ask-input" class="sr-only">Ask Gemini about this mistake</label>
+                <input type="text" id="ask-input" placeholder="Ask Gemini about this mistake…" autocomplete="off" maxlength="1000" required>
+                <button type="submit" id="ask-btn" class="btn btn-lime">Ask AI</button>
+              </form>
+              <p class="field-error" id="ask-error" role="alert"></p>
+              <p class="ai-note" id="ai-state" role="status" aria-live="polite">AI can make mistakes</p>
+            </div>
+          </div>
+
+          <div id="finish-card" class="card finish" hidden>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M16 12h16v8a8 8 0 0 1-16 0zM16 14h-4v3a5 5 0 0 0 5 5M32 14h4v3a5 5 0 0 1-5 5M24 28v6M18 36h12"/></svg>
+            <div>
+              <h3>Quiz finished</h3>
+              <p class="finish-score"><span id="finish-score"></span> <span id="finish-best"></span></p>
+              <div class="finish-actions">
+                <button type="button" id="again-btn" class="btn btn-lime">Play again</button>
+                <a class="btn btn-outline" href="#exams">My exams</a>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-brand">SDU · Study or Die Unprepared</p>
+    <p>Team: Kumisbek Zhannur, Tussip Adilya · PED 379 — Web Programming · Section 04-P</p>
+    <p>Data: <a href="https://opentdb.com" target="_blank" rel="noopener">Open Trivia DB</a> · <a href="https://nagerholidays.com" target="_blank" rel="noopener">Nager.Date</a> · AI: Gemini (can make mistakes)</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
