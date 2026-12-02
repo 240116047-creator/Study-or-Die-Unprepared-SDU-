@@ -1,0 +1,11 @@
+{
+  "name": "sdu-study-or-die",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=20.6"
+  }
+}
